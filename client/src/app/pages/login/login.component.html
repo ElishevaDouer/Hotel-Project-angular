@@ -1,1 +1,52 @@
-<p>login works!</p>
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <h1 id="login-title">התחברות</h1>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="email">אימייל</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          formControlName="email"
+          placeholder="name@example.com"
+        />
+
+        @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('required')) {
+          <small>יש להזין אימייל.</small>
+        } @else if (loginForm.controls.email.touched && loginForm.controls.email.hasError('email')) {
+          <small>כתובת האימייל אינה תקינה.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">סיסמה</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          formControlName="password"
+          placeholder="הזינו סיסמה"
+        />
+
+        @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
+          <small>יש להזין סיסמה.</small>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <div class="error-message" role="alert">{{ errorMessage }}</div>
+      }
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'מתחבר...' : 'התחברות' }}
+      </button>
+    </form>
+
+    <p class="register-link">
+      אין לכם משתמש?
+      <a routerLink="/register">להרשמה</a>
+    </p>
+  </section>
+</main>

@@ -1,4 +1,5 @@
-import { Hotel } from './hotel.model';
+import type { Hotel } from './hotel.model';
+import type { Order } from './order.model';
 
 export interface RoomType {
   typeId: number;
@@ -17,7 +18,7 @@ export interface Room {
   havePorch: boolean;
   haveJacuzzi: boolean;
   imageUrl: string;
-  orders?: import('./order.model').Order[];
+  orders?: Order[];
 }
 
 export interface RoomToShow {
@@ -31,4 +32,28 @@ export interface RoomToShow {
   havePorch: boolean;
   haveJacuzzi: boolean;
   imageUrl: string;
+}
+
+export interface RoomToAdd {
+  roomId: number;
+  roomTypeId: number;
+  roomNumber: string;
+  roomPrice: string;
+  hotelId: number;
+  adultCount: number;
+  childCount: number;
+  havePorch: boolean;
+  haveJacuzzi: boolean;
+  imageUrl: string;
+}
+
+export interface RoomToSearch {
+  numberOfAdults: number;
+  numberOfChildren: number;
+  checkInDate: string;
+  checkOutDate: string;
+}
+
+export interface RoomTypeDto {
+  description: string;
 }

@@ -19,3 +19,10 @@ export interface UserToLogin {
   email: string;
   password: string;
 }
+
+export interface GoogleUser {
+  email: string;
+  userName: string;
+  picture: string;
+  googleId: string;
+}

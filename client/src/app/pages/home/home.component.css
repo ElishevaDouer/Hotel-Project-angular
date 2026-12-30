@@ -1,0 +1,11 @@
+:host {
+  direction: rtl;
+}
+
+.home-page {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #f4f7fb;
+}
